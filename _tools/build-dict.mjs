@@ -17,6 +17,7 @@ import { writeDictMeta } from './sync-config.mjs';
 const BI_PATH = path.join(DATA_DIR, 'bilingual.jsonl');
 const OUT_PATH = path.join(SITE_DIR, 'public', 'data', 'entries.json');
 const IMG_OUT_DIR = path.join(SITE_DIR, 'public', 'img');
+const AUDIO_DIR = path.join(SITE_DIR, 'public', 'audio');
 const VENDOR_KATEX_DIR = path.join(SITE_DIR, 'public', 'vendor', 'katex');
 
 let katex = null;
@@ -57,6 +58,7 @@ const stats = {
   imagesCopied: 0,
   imagesBase64: 0,
   imagesMissing: 0,
+  audioFound: 0,
   emptyEN: 0,
   emptyVI: 0,
   missingViTerm: 0,
@@ -414,6 +416,10 @@ async function main() {
     if (!r.vi || !String(r.vi).trim()) stats.missingViTerm++;
     if (viPlain.length > 150 && !VI_MARK.test(viPlain)) longViNoMarks.push(currentId);
 
+    const audioFile = path.join(AUDIO_DIR, `${r.id}.mp3`);
+    const hasAudio = fs.existsSync(audioFile) && fs.statSync(audioFile).size >= 256;
+    if (hasAudio) stats.audioFound++;
+
     out.push({
       id: r.id,
       hw: r.hw,
@@ -421,6 +427,7 @@ async function main() {
       en: enHtml,
       viBody: viHtml,
       fig: /dict-fig/.test(enHtml + viHtml) ? 1 : 0,
+      ...(hasAudio ? { audio: `/audio/${r.id}.mp3` } : {}),
     });
   }
 
@@ -449,7 +456,7 @@ async function main() {
     `formulas: total=${stats.formulasTotal} rendered=${stats.formulasRendered} katexErrors=${stats.katexErrors}`
   );
   console.log(
-    `images: copied=${stats.imagesCopied} base64=${stats.imagesBase64} missing=${stats.imagesMissing}`
+    `images: copied=${stats.imagesCopied} base64=${stats.imagesBase64} missing=${stats.imagesMissing} audio=${stats.audioFound}`
   );
   console.log(
     `health: missingViTerm=${stats.missingViTerm} emptyEN=${stats.emptyEN} emptyVI=${stats.emptyVI} longViNoMarks=${longViNoMarks.length}`

@@ -15,6 +15,7 @@
     "batch:export": "node _tools/batch-helper.mjs export",
     "batch:import": "node _tools/batch-helper.mjs import",
     "build-dict": "node _tools/build-dict.mjs",
+    "gen-audio": "node _tools/gen-audio.mjs",
     "check": "node _tools/check-dict.mjs",
     "export-xml": "node _tools/export-lexonomy-xml.mjs",
     "icons": "node _tools/make-icons.mjs",

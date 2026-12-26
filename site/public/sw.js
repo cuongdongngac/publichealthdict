@@ -47,7 +47,7 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (/^\/(assets|data|img|icons|vendor)\//.test(url.pathname)) {
+  if (/^\/(assets|audio|data|img|icons|vendor)\//.test(url.pathname)) {
     event.respondWith(cacheFirst(request));
     return;
   }

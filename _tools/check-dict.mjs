@@ -137,6 +137,10 @@ assert(byHw.get('box plot (box-and-whisker plot)')?.en.includes('/img/en/box-plo
 assert(byHw.get('p-value')?.viBody.includes('giả thuyết không') && byHw.get('p-value')?.en.includes('null hypothesis'), 'p-value bilingual definition missing');
 assert(byHw.get('action plan')?.en.includes('class="xref"') && byHw.get('action plan')?.viBody.includes('class="xref"'), 'action plan cross-reference missing');
 assert(!entries.some((e) => /\*\)/.test(e.viBody)), 'broken italic (*...*) headword markup leaked');
+const audioEntries = entries.filter((e) => e.audio);
+assert(audioEntries.length === entries.length, `missing EN pronunciation audio: ${audioEntries.length}/${entries.length}`);
+const missingAudioFiles = audioEntries.filter((e) => !fs.existsSync(path.join(SITE_DIR, 'public', e.audio.slice(1))));
+assert(!missingAudioFiles.length, 'missing audio files on disk: ' + missingAudioFiles.slice(0, 8).map((e) => e.id).join(','));
 
 // ---------- Group 3: Search Behavior, Multi-Script Bands & i18n Parity ----------
 const srcLang = cfg.sourceLang || 'en';
