@@ -1,6 +1,7 @@
 // Generate offline British English (en-GB) MP3 headword pronunciations via Microsoft Edge Neural TTS.
 // Output: site/public/audio/<id>.mp3 (one file per English headword, resumable).
-// Usage: npm run gen-audio [-- --limit 10 --voice en-GB-SoniaNeural --concurrency 6 --force]
+// Usage: npm run gen-audio [-- --limit 10 --voice en-GB-SoniaNeural --concurrency 6 --force --match food]
+//   --match <regex>  only (re)generate entries whose English headword matches (case-insensitive)
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -80,6 +81,7 @@ async function main() {
   const concurrency = Math.max(1, Math.min(12, Number(flags.concurrency || 6)));
   const limit = flags.limit ? Number(flags.limit) : Infinity;
   const force = Boolean(flags.force);
+  const match = flags.match ? new RegExp(String(flags.match), 'i') : null;
 
   let EdgeTTS, Constants;
   try {
@@ -100,11 +102,12 @@ async function main() {
   fs.mkdirSync(AUDIO_DIR, { recursive: true });
   const meta = loadMeta();
   if (!meta.items) meta.items = {};
-  meta.voice = voice;
+  if (!match) meta.voice = voice;
 
   const todo = [];
   let skipped = 0;
   for (const r of records) {
+    if (match && !match.test(r.hw)) continue;
     const spoken = headwordToSpeech(r.hw);
     const hash = crypto.createHash('sha1').update(`${voice}|${spoken}`).digest('hex').slice(0, 10);
     const outFile = path.join(AUDIO_DIR, `${r.id}.mp3`);
@@ -131,7 +134,7 @@ async function main() {
       try {
         const buf = await synthesizeWithRetry(tts, outputFormat, item.spoken, voice);
         fs.writeFileSync(item.outFile, buf);
-        meta.items[item.id] = { hw: item.hw, spoken: item.spoken, hash: item.hash, bytes: buf.length };
+        meta.items[item.id] = { hw: item.hw, spoken: item.spoken, voice, hash: item.hash, bytes: buf.length };
         done++;
         if (done % 25 === 0 || done === batch.length) {
           saveMeta(meta);
