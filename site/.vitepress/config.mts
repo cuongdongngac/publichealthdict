@@ -22,6 +22,10 @@ export default defineConfig({
     ['meta', { name: 'theme-color', content: cfg.brandColor || '#0066cc' }],
   ],
   themeConfig: {
+    logo: {
+      src: '/icons/huph-logo.png',
+      alt: 'Trường Đại học Y tế Công cộng · HUPH',
+    },
     siteTitle: cfg.shortTitleVi,
     nav: [
       { text: 'Tra từ', link: '/' },

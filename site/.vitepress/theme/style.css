@@ -9,6 +9,23 @@
 h1 { color: var(--vp-c-brand-3); }
 
 /* ---- Hero + guide (bilingual, driven by VI/EN mode) ---- */
+.VPNavBarTitle .logo {
+  height: 30px;
+  width: 30px;
+  margin-right: 8px;
+}
+.dict-hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.dict-hero-logo {
+  width: 54px;
+  height: 54px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+.dict-hero-text { min-width: 0; }
 .dict-hero h1 { margin-bottom: 0; }
 .dict-tagline { color: var(--vp-c-text-2); margin-top: 4px; }
 .guide-content { max-width: 860px; }
@@ -345,8 +362,9 @@ code.tex-raw { color: #b00; }
     height: calc(100vh - var(--vp-nav-height) - 8px);
     height: calc(100dvh - var(--vp-nav-height) - 8px);
   }
-  .dict-hero { flex: 0 0 auto; }
-  .dict-hero h1 { font-size: 1.2rem; margin: 2px 0; }
+  .dict-hero { flex: 0 0 auto; gap: 10px; }
+  .dict-hero-logo { width: 34px; height: 34px; }
+  .dict-hero h1 { font-size: 1.15rem; margin: 2px 0; line-height: 1.25; }
   .dict-tagline { display: none; }
   .dict-topbar { flex: 0 0 auto; padding: 8px 0 6px; }
   .dict-letters { flex-wrap: wrap; overflow-x: visible; white-space: normal; }

@@ -21,7 +21,12 @@ function apply() {
   document.title = page + ' | ' + t.siteTitle;
   setTexts('.VPNavBarMenuLink[href="/"], .VPNavScreen a[href="/"]', t.navLookup);
   setTexts('.VPNavBarMenuLink[href="/guide"], .VPNavScreen a[href="/guide"]', t.navGuide);
-  setTexts('.VPNavBarTitle .title', t.siteTitle);
+  const titleSpans = document.querySelectorAll('.VPNavBarTitle .title > span');
+  if (titleSpans.length) {
+    titleSpans.forEach((el) => { el.textContent = t.siteTitle; });
+  } else {
+    setTexts('.VPNavBarTitle .title', t.siteTitle);
+  }
 }
 
 onMounted(() => { apply(); });

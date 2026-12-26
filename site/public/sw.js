@@ -10,6 +10,7 @@ const PRECACHE = [
   '/vendor/katex/katex.min.css',
   '/manifest.webmanifest',
   '/icons/icon.svg',
+  '/icons/huph-logo.png',
 ];
 
 self.addEventListener('install', (event) => {
